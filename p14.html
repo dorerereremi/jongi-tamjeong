@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>논리 04 · 계산기 함정 | 종이탐정</title><meta name="description" content="논리 04 풀이: 16">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="case.css">
+<style>.steps{list-style:none;margin:0;padding:0}.steps li{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid #d8c8a6;font-size:15px}.steps li:last-child{border:0}</style></head>
+<body><main>
+<header class="top"><div class="hat" aria-hidden="true"></div><p class="tag">논리 04</p><h1>계산기 함정</h1><p class="answer">정답 <b>16</b></p></header>
+<section class="sheet"><h2>문제</h2><p class="note" style="font-size:20px;text-align:center"><b>12 ÷ 3(1+3) = ?</b></p>
+<ul class="steps"><li><span>괄호 먼저: 1+3</span><b>4</b></li><li><span>÷와 ×는 같은 순서, 왼쪽부터: 12÷3</span><b>4</b></li><li><span>4 × 4</span><b>16</b></li></ul>
+<p class="note">학교에서 배우는 규칙(괄호 → 곱셈·나눗셈은 왼쪽부터)대로 하면 <b>16</b>.</p>
+<p class="trap">3(1+3)을 한 덩어리로 먼저 묶으면 12÷12 = 1이 나온다. 일부 계산기와 교과서가 이렇게 읽어서 답이 갈린다. 헷갈리지 않으려면 (12÷3)(1+3)이나 12÷(3(1+3))처럼 괄호를 더 쓰는 게 맞다.</p></section>
+<section class="next"><p class="small">종이탐정의 추리 퀴즈</p><p class="big"><a href="index.html" style="color:inherit">다른 문제 풀이 보기</a></p></section>
+<footer>종이탐정<br><a href="index.html">전체 풀이 보기</a></footer></main></body></html>
