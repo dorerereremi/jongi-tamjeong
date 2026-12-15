@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>빈 액자 · 심문 1 경매사 | 종이탐정</title>
+<meta name="claude:search" content="추리 퀴즈 시리즈 「빈 액자」 심문 1의 풀이 페이지. 거울에 비친 시계를 뒤집어 읽는 풀이 그림 두 장, 단서 카드, 용의자 여섯 명의 수사판이 종이공예 그림체로 나온다. 얼굴을 누르면 그 사람의 파일이 열린다.">
+<link rel="artifact-thumbnail" href="img/iv1_true.jpg">
+<meta name="description" content="심문 1 풀이: 그림이 사라진 시각은 5시 40분. 단서 1과 수사판.">
+<meta property="og:title" content="빈 액자 · 심문 1 경매사 풀이">
+<meta property="og:description" content="그림이 사라진 시각은? 풀이와 수사판">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="hat" aria-hidden="true"></div>
+    <p class="tag">빈 액자 · 심문 1/7</p>
+    <h1>경매사의 알리바이</h1>
+    <p class="answer">정답 <b>5시 40분</b></p>
+  </header>
+
+  <section class="sheet">
+    <h2>멈춘 시계는 거울 속이었다</h2>
+    <figure>
+      <img src="img/iv1_mirror.jpg" width="752" height="768" alt="거울에 비친 전시실. 팻말 글자가 좌우로 뒤집혀 있고 시계는 6시 20분처럼 보인다">
+      <figcaption>영상 속 장면. 노란 테두리의 글자가 <b>좌우로 뒤집혀</b> 있다.</figcaption>
+    </figure>
+    <p class="turn">글자가 뒤집혔다. 거울 속이다.<br>그러니 시계도 뒤집어 읽어야 한다.</p>
+    <figure>
+      <img src="img/iv1_true.jpg" width="752" height="768" alt="좌우를 바로 뒤집은 전시실. 글자가 바로 서고 시계는 5시 40분">
+      <figcaption>좌우를 바로 뒤집으면 글자가 바로 서고, 바늘은 <b>5시 40분</b>.</figcaption>
+    </figure>
+    <p class="trap">6시 20분으로 읽었다면 함정에 걸린 것이다.</p>
+  </section>
+
+  <section class="sheet">
+    <h2>얻은 단서</h2>
+    <img class="card" src="img/iv1_clue.png" alt="단서 1: 범행은 5시 40분">
+    <img class="card" src="img/iv1_file.png" alt="경매사 파일: 5시 25분부터 45분까지 경매 예행연습, 직원 10명이 봤다. 제외 도장">
+    <p class="note">5시 40분에 경매사는 직원 10명 앞 단상에 있었다. 증인이 있는 알리바이는 사실이므로 <b>경매사는 범인이 아니다.</b></p>
+  </section>
+
+  <section class="sheet board">
+    <h2>수사판</h2>
+    <p class="left">남은 용의자 <b>5명</b></p>
+    <div class="grid" id="grid"></div>
+    <div class="file" id="file" hidden></div>
+    <p class="hint">얼굴을 누르면 그 사람의 파일이 열립니다.</p>
+  </section>
+
+  <section class="next">
+    <p class="small">다음 심문</p>
+    <p class="big">조사원 · 증인 없는 전화실</p>
+    <p class="small">월요일·목요일 저녁에 올라옵니다.</p>
+  </section>
+
+  <footer>종이탐정 · 빈 액자<br><a href="index.html">사건 전체 보기</a></footer>
+</main>
+
+<script>
+// 수사판: 심문 1 시점에 알려진 것만 적는다
+const P = [
+  {job:'경매사', name:'마정후', room:'영관 612호', a:'5:25~5:45 경매 예행연습', w:'직원 10명이 봤다', out:'심문 1에서 제외 · 5시 40분에 단상에 있었다'},
+  {job:'기자', name:'차운', room:'월관 614호', a:'알리바이 없음', w:''},
+  {job:'수집가', name:'표대성', room:'영관 618호', a:'5:45~6:00 이발소', w:'본인 말뿐이다 (장부가 물에 젖었다)'},
+  {job:'조사원', name:'서문영', room:'영관 613호', a:'5:30~6:00 전화실', w:'본인 말뿐이다'},
+  {job:'화상', name:'은 여사', room:'영관 919호', a:'알리바이 없음', w:''},
+  {job:'피아니스트', name:'모윤재', room:'영관 616호', a:'6:00~7:00 라운지 연주', w:'손님 50명이 봤다'},
+];
+const grid = document.getElementById('grid'), file = document.getElementById('file');
+let open = -1;
+P.forEach((p, i) => {
+  const b = document.createElement('button');
+  b.className = 'pc' + (p.out ? ' out' : '');
+  b.innerHTML = `<img src="img/t${i}${p.out ? 'x' : ''}.png" alt=""><span>${p.job}</span>`;
+  b.setAttribute('aria-label', p.job + (p.out ? ' (제외)' : '') + ' 파일 열기');
+  b.onclick = () => {
+    document.querySelectorAll('.pc').forEach(x => x.classList.remove('on'));
+    if (open === i) { file.hidden = true; open = -1; return; }
+    open = i; b.classList.add('on'); file.hidden = false;
+    file.innerHTML = `<p class="fj">${p.job} <small>${p.name} · ${p.room}</small></p>
+      <p class="fa">${p.a}</p>${p.w ? `<p class="fw">${p.w}</p>` : ''}
+      ${p.out ? `<p class="fo">${p.out}</p>` : ''}`;
+  };
+  grid.appendChild(b);
+});
+</script>
+</body>
+</html>
