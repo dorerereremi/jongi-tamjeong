@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>논리 03 · 한 명만 진실 | 종이탐정</title><meta name="description" content="논리 03 풀이: D">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="case.css">
+<style>.steps{list-style:none;margin:0;padding:0}.steps li{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px solid #d8c8a6;font-size:15px}.steps li:last-child{border:0}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 4px;border-bottom:1px solid #d8c8a6;text-align:center}tr.win{background:#f3e2b0;font-weight:700}</style></head>
+<body><main>
+<header class="top"><div class="hat" aria-hidden="true"></div><p class="tag">논리 03</p><h1>한 명만 진실</h1><p class="answer">정답 <b>D</b></p></header>
+<section class="sheet"><h2>도둑을 한 명씩 가정해 본다</h2>
+<p class="note">A "B가 했다" · B "D는 안 했다" · C "A가 했다" · D "C는 거짓말". 진실을 말한 사람이 딱 한 명이 되는 경우를 찾는다.</p>
+<table><tr><th>도둑이라면</th><th>A</th><th>B</th><th>C</th><th>D</th><th>진실</th></tr><tr class=""><td>A</td><td>거짓</td><td>참</td><td>참</td><td>거짓</td><td>2</td></tr><tr class=""><td>B</td><td>참</td><td>참</td><td>거짓</td><td>참</td><td>3</td></tr><tr class=""><td>C</td><td>거짓</td><td>참</td><td>거짓</td><td>참</td><td>2</td></tr><tr class="win"><td>D</td><td>거짓</td><td>거짓</td><td>거짓</td><td>참</td><td>1</td></tr></table>
+<p class="note" style="margin-top:12px">진실이 하나뿐인 경우는 <b>D가 도둑</b>일 때뿐이다. 그때 참말을 한 사람은 도둑 D 자신이다.</p>
+<p class="trap">"거짓말쟁이가 도둑"이라고 넘겨짚으면 답이 안 나온다.</p></section>
+<section class="next"><p class="small">종이탐정의 추리 퀴즈</p><p class="big"><a href="index.html" style="color:inherit">다른 문제 풀이 보기</a></p></section>
+<footer>종이탐정<br><a href="index.html">전체 풀이 보기</a></footer></main></body></html>
